@@ -28,7 +28,7 @@ Today the workaround is:
 |---|---|---|
 | R1 | An agent can log a checkout issue as a Case with Touchpoint, Store, Machine, Payment Method, Error Code and a description | Must |
 | R2 | Cases are split into three types: **Payment**, **Loyalty**, **Device** | Must |
-| R3 | New cases are routed automatically to the right queue by type | Must |
+| R3 | Cases that arrive by email go to the Checkout Desk queue. Device cases that staff can't fix are moved to the Vendor Repair queue for an external repair | Must |
 | R4 | Error Code is required when the case reason is a payment failure | Must |
 | R5 | A High-priority case left untouched for 4 hours creates a task for the Supervisor | Should |
 | R6 | Customers can report a problem by email, which creates a case and sends an automatic reply | Could |
@@ -171,6 +171,7 @@ Three list views, prefixed with "Desk -" so they don't clash with the standard S
 "Open" means any status that is not closed, so Escalated cases stay visible. Touchpoint is shown next to Machine, because Machine is only filled for Self-checkout cases. Staffed till cases have no machine.
 
 **Known limitation:** in Lightning, a column sort is saved per user. Oldest-first can't be set as the default for everyone, so each user clicks Date/Time Opened once.
+A default "last 30 days" filter was left on Desk - My Open Cases. Every test passed, because all cases were recent, but any case open for more than 30 days would have disappeared from the agent's list. I removed it.
 The app, with a Payment case open (Touchpoint, Store, Machine, Payment Method and Error Code on the layout):
 
 ![Checkout Case Desk app](screenshots/09-checkout-case-desk-app.png)
@@ -224,6 +225,39 @@ The same list view shows 1 case to the agent and 2 to the supervisor. A list vie
 |---|---|
 | ![Agent view](screenshots/13-agent-view.png) | ![Supervisor view](screenshots/14-supervisor-view.png) |
 
+### Queues and assignment (R3)
+R3 first said "route new cases to a queue by type". I checked how the store actually works. Payment, loyalty and device issues are all handled first by the same checkout staff. Only a machine fault that staff can't fix changes hands, and a supervisor calls the external repair company. So routing by type at creation would add steps without a reason, and I rewrote R3.
+
+| Situation | Owner | How |
+|---|---|---|
+| Staff log a case at the till | The staff member who logged it | No routing, they resolve it |
+| A case arrives by email (R6) | Checkout Desk Queue | Assignment rule: Case Origin = Email |
+| A device fault staff can't fix | Vendor Repair Queue | Flow when a Device case is Escalated (planned) |
+| No rule matches | Checkout Desk Queue | Default Case Owner in Support Settings |
+
+Decisions:
+- Queue members are set by role, so a new agent joins the queue as soon as they get the Desk Agent role.
+- Only Desk Supervisor is in the Vendor Repair Queue, because supervisors contact the repair company.
+- Both queues grant access using hierarchies, so the support SVP can see queue-owned cases too.
+- The Default Case Owner was a system user that nobody logs in as. Any case that matched no rule would have been lost there, so it now goes to the Checkout Desk Queue.
+- The "Assign using active assignment rule" checkbox is hidden on every layout. If it ran on every save, a case staff logged at the till would be moved to the queue each time they edited it. Test B below shows this.
+
+![Queues](screenshots/15-queues.png)
+![Assignment rule](screenshots/16-assignment-rule.png)
+
+Test, with the checkbox shown on the Payment layout for the test only:
+
+| Case | Origin | Checkbox | Owner after save |
+|---|---|---|---|
+| A | Email | On | Checkout Desk Queue (rule matched) |
+| B | In store | On | Checkout Desk Queue (no match, Default Case Owner) |
+| C | In store | Off | Yuka Gega (rule not run) |
+
+![Routing test](screenshots/17-routing-test.png)
+
+Case A's history: the assignment rule moved it to the queue, then Test Agent accepted it:
+
+![Case history](screenshots/18-routing-history.png)
 
 ## 6. Out of scope
 
@@ -236,7 +270,7 @@ The same list view shows 1 case to the agent and 2 to the supervisor. A list vie
 - [x] Custom Case fields, Machine lookup (with lookup filter) and record types (R1, R2)
 - [x] Page layouts, Lightning app, list views
 - [x] Security model: Agent and Supervisor users, roles, Case OWD = Private (R8)
-- [ ] Queues and assignment rules (R3)
+- [x] Queues and assignment rules (R3)
 - [ ] Validation rules (R4, and a Self-checkout case must have a Machine)
 - [ ] Escalation flow (R5)
 - [ ] Email-to-Case (R6)
