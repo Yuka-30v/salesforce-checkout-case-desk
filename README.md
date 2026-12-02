@@ -171,7 +171,9 @@ Three list views, prefixed with "Desk -" so they don't clash with the standard S
 "Open" means any status that is not closed, so Escalated cases stay visible. Touchpoint is shown next to Machine, because Machine is only filled for Self-checkout cases. Staffed till cases have no machine.
 
 **Known limitation:** in Lightning, a column sort is saved per user. Oldest-first can't be set as the default for everyone, so each user clicks Date/Time Opened once.
+
 A default "last 30 days" filter was left on Desk - My Open Cases. Every test passed, because all cases were recent, but any case open for more than 30 days would have disappeared from the agent's list. I removed it.
+
 The app, with a Payment case open (Touchpoint, Store, Machine, Payment Method and Error Code on the layout):
 
 ![Checkout Case Desk app](screenshots/09-checkout-case-desk-app.png)
