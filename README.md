@@ -297,7 +297,7 @@ Decisions:
 - [x] Page layouts, Lightning app, list views
 - [x] Security model: Agent and Supervisor users, roles, Case OWD = Private (R8)
 - [x] Queues and assignment rules (R3)
-- [ ] Validation rules (R4, and a Self-checkout case must have a Machine)
+- [x] Validation rules (R4, and a Self-checkout case must have a Machine)
 - [ ] Escalation flow (R5)
 - [ ] Email-to-Case (R6)
 - [ ] Reports and dashboard (R7), plus a custom Home page to replace the default sales Home
