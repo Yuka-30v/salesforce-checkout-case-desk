@@ -261,6 +261,30 @@ Case A's history: the assignment rule moved it to the queue, then Test Agent acc
 
 ![Case history](screenshots/18-routing-history.png)
 
+### Validation rules (R4)
+A validation rule describes the situation to block, not the correct one. The rule fires when its formula is true.
+
+| Rule | Formula | Error shown at |
+|---|---|---|
+| Error_Code_Required_for_Payment_Failure | `AND(ISPICKVAL(Reason, "Payment Failure"), ISBLANK(Error_Code__c))` | Error Code field |
+| Machine_Required_for_Self_checkout | `AND(ISPICKVAL(Touchpoint__c, "Self-checkout"), ISBLANK(Machine__c))` | Machine field |
+
+Decisions:
+- Errors appear under the field, not at the top of the page, so staff see exactly what to fix.
+- The Machine rule came from a list view check: a self-checkout case with no machine can't be counted per machine. Staffed till cases are not affected, because they have no machine.
+- Loyalty cases can't select Payment Failure as a reason. The Loyalty layout has no Error Code field, so the rule would have blocked the save with no field to fill in.
+
+| Test | Expected | Result |
+|---|---|---|
+| Payment Failure, no Error Code | Error under Error Code | Pass |
+| Payment Failure, Error Code E 104 | Saves | Pass |
+| Self-checkout, no Machine | Error under Machine | Pass |
+| Staffed till, no Machine | Saves | Pass |
+
+| Error Code rule | Machine rule |
+|---|---|
+| ![Error Code rule](screenshots/19-validation-error-code.png) | ![Machine rule](screenshots/20-validation-machine.png) |
+
 ## 6. Out of scope
 
 - Fixing the machines themselves (cases record and route the fault; repairs happen elsewhere)
