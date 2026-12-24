@@ -35,6 +35,8 @@ Today the workaround is:
 | R7 | A dashboard shows open cases by type, average case age, cases by store and cases by machine | Must |
 | R8 | Agents see only their own cases; Supervisors see the whole team's | Must |
 
+User stories and acceptance criteria for each requirement: [USER_STORIES.md](USER_STORIES.md)
+
 ## 4. Data model
 
 Standard object: **Case**. Custom fields:
