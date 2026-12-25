@@ -11,7 +11,7 @@ Each story says who needs something, what they need and why. The acceptance crit
 | US-03 | Keep machine names consistent | R1 | Built and tested |
 | US-04 | Receive problems reported by email | R3, R6 | Routing built and tested, Email-to-Case planned |
 | US-05 | Send unfixable machine faults to the repair company | R3 | Built and tested |
-| US-06 | Warn the supervisor about waiting urgent cases | R5 | Built, tested in Debug, live test running |
+| US-06 | Warn the supervisor about waiting urgent cases | R5 | Built and tested |
 | US-07 | Agents see only their own cases | R8 | Built and tested |
 | US-08 | Supervisors see the whole team's cases | R8 | Built and tested |
 | US-09 | See what needs attention at the start of a shift | R1 | Built and tested |
