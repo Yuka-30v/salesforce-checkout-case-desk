@@ -287,6 +287,47 @@ Decisions:
 |---|---|
 | ![Error Code rule](screenshots/19-validation-error-code.png) | ![Machine rule](screenshots/20-validation-machine.png) |
 
+### Flows (R3, R5)
+Two record-triggered flows. Neither uses a hard-coded ID: record types are checked by developer name, and the queue and the supervisor are looked up by name and role.
+
+| Flow | When it runs | What it does | Optimized for |
+|---|---|---|---|
+| Device Escalated to Vendor Repair | A Device case becomes Escalated | Owner becomes the Vendor Repair Queue | Fast Field Updates, because it only changes the case itself |
+| High Priority Case Waiting 4 Hours | 4 hours after a High priority case with status New was opened | Creates a task for the user with the Desk Supervisor role | Actions and Related Records, because it creates a task and uses a scheduled path |
+
+Decisions:
+- Both flows run only when a record is updated to meet the conditions, so an edit to a case that already meets them does not run the flow again.
+- The 4 hours are counted from when the case was opened, not from when it became High priority. If a case is raised to High 3 hours after it was opened, the supervisor gets the task 1 hour later. The target is to deal with a case within 4 hours of it being reported.
+- The scheduled path checks that the case still meets the conditions when it runs. If an agent changes the status to Working within 4 hours, no task is created.
+- The supervisor is found by role, not by name, so the flow keeps working when the supervisor changes. If nobody has the role, the flow ends without an error.
+- Debug caught a bug before go-live: the role ID filter held the text of the element name instead of a reference to it. Fixed in version 2.
+
+Known limitation: if the Vendor Repair Queue is renamed, the first flow can't find it and the case save fails. A Decision check would prevent this.
+
+![Device Escalated to Vendor Repair](screenshots/21-flow-vendor-repair.png)
+
+Test D: a Device case changed from New to Escalated moved to the Vendor Repair Queue:
+
+![Vendor repair test](screenshots/22-flow-vendor-repair-test.png)
+
+Agents can read cases in the Vendor Repair Queue but not edit them, through a read-only sharing rule:
+
+![Agent read only](screenshots/23-agent-read-only.png)
+
+![High Priority Case Waiting 4 Hours](screenshots/24-flow-high-priority.png)
+![Debug run](screenshots/25-flow-debug.png)
+
+| Test | Expected | Result |
+|---|---|---|
+| Device case changed to Escalated | Owner becomes Vendor Repair Queue | Pass |
+| Payment case changed to Escalated | Owner does not change | Pass |
+| Escalated case taken by a supervisor, then edited | Owner stays the supervisor | Pass |
+| Agent edits a Vendor Repair Queue case | Blocked, read only | Pass |
+| High / New case left for 4 hours | Task for the supervisor | Pass |
+| High / New case changed to Working within 4 hours | No task | Pass |
+| High Device case escalated within 4 hours | No task | Pass |
+| Case older than 4 hours raised to High | Task right away | Pass |
+
 ## 6. Out of scope
 
 - Fixing the machines themselves (cases record and route the fault; repairs happen elsewhere)
@@ -300,7 +341,7 @@ Decisions:
 - [x] Security model: Agent and Supervisor users, roles, Case OWD = Private (R8)
 - [x] Queues and assignment rules (R3)
 - [x] Validation rules (R4, and a Self-checkout case must have a Machine)
-- [ ] Escalation flow (R5)
+- [x] Escalation and vendor repair flows (R3, R5)
 - [ ] Email-to-Case (R6)
 - [ ] Reports and dashboard (R7), plus a custom Home page to replace the default sales Home
 - [ ] Sample data import and UAT
