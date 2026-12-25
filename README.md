@@ -351,7 +351,7 @@ The same dashboard shows different counts to each person, because it runs as the
 - [x] Validation rules (R4, and a Self-checkout case must have a Machine)
 - [x] Escalation and vendor repair flows (R3, R5)
 - [ ] Email-to-Case (R6)
-- [ ] Reports and dashboard (R7), plus a custom Home page to replace the default sales Home
+- [x] Reports and dashboard (R7), plus a custom Home page to replace the default sales Home
 - [ ] Sample data import and UAT
 - [ ] Dynamics vs Salesforce comparison
 
