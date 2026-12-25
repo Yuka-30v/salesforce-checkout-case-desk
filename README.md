@@ -327,6 +327,14 @@ Agents can read cases in the Vendor Repair Queue but not edit them, through a re
 | High / New case changed to Working within 4 hours | No task | Pass |
 | High Device case escalated within 4 hours | No task | Pass |
 | Case older than 4 hours raised to High | Task right away | Pass |
+![Checkout Health](screenshots/26-dashboard-checkout-health.png)
+
+The same dashboard shows different counts to each person, because it runs as the viewer:
+
+| Supervisor (2 open cases: own and the agent's) | Agent (1 open case: own) |
+|---|---|
+| ![Supervisor view](screenshots/28-dashboard-supervisor-view.png) | ![Agent view](screenshots/27-dashboard-agent-view.png) |
+
 
 ## 6. Out of scope
 
