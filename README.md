@@ -353,6 +353,10 @@ Known limitation: a customer usually doesn't know which machine they used. A sel
 | Same case, no store | Case still created | Pass |
 | Agent accepts the case | Owner becomes the agent | Pass |
 
+![Home page](screenshots/29-home-page.png)
+
+![Auto-response rule](screenshots/30-auto-response-rule.png)
+
 ![Emailed case](screenshots/31-email-to-case.png)
 
 ![Checkout Health](screenshots/26-dashboard-checkout-health.png)
