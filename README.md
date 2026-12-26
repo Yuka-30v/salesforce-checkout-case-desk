@@ -314,7 +314,12 @@ Agents can read cases in the Vendor Repair Queue but not edit them, through a re
 
 ![Agent read only](screenshots/23-agent-read-only.png)
 
+The flow, active as version 2:
+
 ![High Priority Case Waiting 4 Hours](screenshots/24-flow-high-priority.png)
+
+A debug run of the 4-hour path. The blue line shows the path taken: the supervisor was found and the task was created:
+
 ![Debug run](screenshots/25-flow-debug.png)
 
 | Test | Expected | Result |
