@@ -359,6 +359,35 @@ Known limitation: a customer usually doesn't know which machine they used. A sel
 
 ![Emailed case](screenshots/31-email-to-case.png)
 
+
+### Reports and dashboard (R7)
+Four reports in a Checkout Desk Reports folder, shared with Desk Supervisor and the roles below it. The Checkout Health dashboard shows one chart for each.
+
+| Component | Report | Grouped by | Chart |
+|---|---|---|---|
+| Open cases by type | Open Cases by Type | Case Record Type | Donut |
+| Cases by machine | Cases by Machine | Machine | Horizontal bar, highest first |
+| Cases by store | Cases by Store | Store | Vertical bar |
+| Average open case age | Open Case Age | Priority | Metric: green under 4 hours, amber 4 to 24, red over 24 |
+
+Decisions:
+- The dashboard runs as the dashboard viewer. Case sharing is Private, so each person sees counts for the cases they can see: an agent sees their own, a supervisor sees the team's. A dashboard that ran as the admin would have shown every case to everyone.
+- Cases by Machine counts closed cases too. Which machine fails most can't be judged from open cases alone.
+- Open cases are filtered with Closed equals False, not by status, so any future closed status is excluded too.
+- Machine is a lookup, not master-detail, so a roll-up count on Machine isn't possible. Cases per machine come from a grouped report instead.
+- The amber and red thresholds match R5, so a supervisor can see at a glance whether cases are being dealt with in time.
+
+What the reports found:
+- Test cases were distorting the counts, for example three routing tests made SCO-01 look like the worst machine. They were deleted.
+- The Cases by Store report showed cases with no store. Every checkout case happens in a store, so Store is now required.
+
+The average age is high because the sample cases were created a month ago. It will be meaningful after the sample data import.
+
+![Checkout Health](screenshots/26-dashboard-checkout-health.png)
+
+The same dashboard viewed by an agent shows only the agent's case:
+
+![Agent view of the dashboard](screenshots/27-dashboard-agent-view.png)
 ![Checkout Health](screenshots/26-dashboard-checkout-health.png)
 
 The same dashboard shows different counts to each person, because it runs as the viewer:
