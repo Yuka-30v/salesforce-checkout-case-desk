@@ -327,6 +327,34 @@ Agents can read cases in the Vendor Repair Queue but not edit them, through a re
 | High / New case changed to Working within 4 hours | No task | Pass |
 | High Device case escalated within 4 hours | No task | Pass |
 | Case older than 4 hours raised to High | Task right away | Pass |
+
+### Email-to-Case and auto-reply (R6)
+Customers email the support address. On-Demand Email-to-Case creates a case, the auto-response rule sends a reply with the case number, and the assignment rule puts the case in the Checkout Desk Queue for an agent to accept.
+
+| Step | Setting |
+|---|---|
+| Routing address | Case Origin = Email. Case Owner left blank, so the assignment rule decides |
+| Auto-response rule | Case Origin = Email, template with the case number |
+| Assignment rule | Case Origin = Email goes to the Checkout Desk Queue |
+
+Decisions:
+- Store was first made a required field. A required field also applies to Email-to-Case, so emailed cases would have failed without the customer being told. Store is now required by a validation rule that skips emailed cases. The agent adds the store after accepting the case.
+- The auto-reply only goes to emailed cases, so staff-logged cases never send email to customers.
+- Emailed cases get the default record type, Payment. The agent checks the type when accepting and changes it if needed.
+- Salesforce does not allow the routing address and the reply's From address to be the same, to prevent email loops.
+
+Known limitation: a customer usually doesn't know which machine they used. A self-checkout case needs a machine, so the agent has to find it, for example from the payment time, before setting the touchpoint.
+
+| Test | Expected | Result |
+|---|---|---|
+| Customer emails the support address | Case created with Origin Email | Pass |
+| Same case | Auto-reply with the case number | Pass |
+| Same case | Owner is the Checkout Desk Queue | Pass |
+| Same case, no store | Case still created | Pass |
+| Agent accepts the case | Owner becomes the agent | Pass |
+
+![Emailed case](screenshots/31-email-to-case.png)
+
 ![Checkout Health](screenshots/26-dashboard-checkout-health.png)
 
 The same dashboard shows different counts to each person, because it runs as the viewer:
@@ -350,7 +378,7 @@ The same dashboard shows different counts to each person, because it runs as the
 - [x] Queues and assignment rules (R3)
 - [x] Validation rules (R4, and a Self-checkout case must have a Machine)
 - [x] Escalation and vendor repair flows (R3, R5)
-- [ ] Email-to-Case (R6)
+- [x] Email-to-Case (R6)
 - [x] Reports and dashboard (R7), plus a custom Home page to replace the default sales Home
 - [ ] Sample data import and UAT
 - [ ] Dynamics vs Salesforce comparison
