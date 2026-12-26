@@ -385,17 +385,11 @@ The average age is high because the sample cases were created a month ago. It wi
 
 ![Checkout Health](screenshots/26-dashboard-checkout-health.png)
 
-The same dashboard viewed by an agent shows only the agent's case:
-
-![Agent view of the dashboard](screenshots/27-dashboard-agent-view.png)
-![Checkout Health](screenshots/26-dashboard-checkout-health.png)
-
 The same dashboard shows different counts to each person, because it runs as the viewer:
 
 | Supervisor (2 open cases: own and the agent's) | Agent (1 open case: own) |
 |---|---|
 | ![Supervisor view](screenshots/28-dashboard-supervisor-view.png) | ![Agent view](screenshots/27-dashboard-agent-view.png) |
-
 
 ## 6. Out of scope
 
