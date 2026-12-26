@@ -37,6 +37,8 @@ Today the workaround is:
 
 User stories and acceptance criteria for each requirement: [USER_STORIES.md](USER_STORIES.md)
 
+Support KPIs and how each is calculated: [KPIS.md](KPIS.md)
+
 ## 4. Data model
 
 Standard object: **Case**. Custom fields:
