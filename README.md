@@ -398,6 +398,33 @@ The same dashboard shows different counts to each person, because it runs as the
 |---|---|
 | ![Supervisor view](screenshots/28-dashboard-supervisor-view.png) | ![Agent view](screenshots/27-dashboard-agent-view.png) |
 
+### Sample data with Data Loader
+Data Import Wizard does not support Case, so the sample data was loaded with Data Loader.
+
+| Step | Records | Result |
+|---|---|---|
+| Insert machines SCO-04 to SCO-08 | 5 | 5 successes, 0 errors |
+| Test insert of cases | 5 | 5 successes, 0 errors |
+| Insert remaining cases | 95 | 95 successes, 0 errors |
+| Export all cases | 108 | Saved as [data/cases_export.csv](data/cases_export.csv) |
+
+Decisions:
+- Lookups and record types were loaded by ID. Machine, user and record type IDs were exported first, then used in the case file.
+- 5 cases were loaded first to check picklist values, created dates and automation before loading the rest.
+- Created dates are spread over two months, so case age and the dashboard look like real use. This needs the "Set Audit Fields upon Record Creation" permission, given through a Data Migration permission set that was removed after the import.
+- The file follows the validation rules: every case has a store, self-checkout cases have a machine, payment failures have an error code.
+- Only 2 cases are High priority and New, so the 4-hour flow created 2 tasks, not dozens.
+- The export uses relationship fields (RecordType.DeveloperName, Owner.Name, Machine__r.Name), so the CSV shows names instead of IDs for the SQL and Power BI analysis. It contains no customer email addresses.
+
+What the import showed:
+- The automation also runs on imported records: escalated Device cases moved to the Vendor Repair Queue, and the 2 waiting High priority cases created tasks straight away.
+- Closed Date can't be set on import. It becomes the import time, so imported closed cases look as if they took weeks to resolve.
+- A few old open cases raised the average open case age a lot. A median would describe normal handling time better than an average.
+- Early test cases break rules that were added later. Validation rules only check records when they are saved, so existing data has to be checked separately.
+
+![Machine insert](screenshots/32-dataloader-machine-insert.png)
+![Case export](screenshots/33-dataloader-export.png)
+
 ## 6. Out of scope
 
 - Fixing the machines themselves (cases record and route the fault; repairs happen elsewhere)
@@ -414,7 +441,8 @@ The same dashboard shows different counts to each person, because it runs as the
 - [x] Escalation and vendor repair flows (R3, R5)
 - [x] Email-to-Case (R6)
 - [x] Reports and dashboard (R7), plus a custom Home page to replace the default sales Home
-- [ ] Sample data import and UAT
+- [x] Sample data import with Data Loader
+- [ ] UAT
 - [ ] Dynamics vs Salesforce comparison
 
 ## Related
