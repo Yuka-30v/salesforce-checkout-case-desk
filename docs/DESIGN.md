@@ -356,7 +356,7 @@ What the reports found:
 - Test cases were distorting the counts, for example three routing tests made SCO-01 look like the worst machine. They were deleted.
 - The Cases by Store report showed cases with no store. Every checkout case happens in a store, so Store is now required.
 
-After the sample data import, the dashboard shows SCO-03 and SCO-06 as the machines with the most cases. The average open case age is still red, because a few old open cases pull the average up (see the Data Loader findings below).
+After the sample data import, the dashboard shows SCO-03 and SCO-06 as the machines with the most cases. The average open case age is 56 hours, still red against the 24-hour threshold, because the open sample cases were spread over the last week.
 
 ![Checkout Health](../screenshots/26-dashboard-checkout-health.png)
 
