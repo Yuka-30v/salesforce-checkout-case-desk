@@ -96,3 +96,5 @@ The targets are proposals. They need to be agreed with the store manager before 
 | Emailed cases often have no machine | They drop out of Cases per machine and Repeat issues | Agent identifies the machine before setting the touchpoint |
 | Sample data is a month old | Age-based KPIs look much worse than they would in real use | Import sample cases with realistic dates (week 5) |
 | Closed Date can't be set on import | Imported closed cases look as if they took weeks to resolve, so average resolution time is not meaningful for the sample data | Measure resolution time on cases closed in the app, or add resolved dates in the exported data for the SQL and Power BI analysis |
+| Sample data is a month old | Age-based KPIs look much worse than they would in real use | Done: 100 sample cases imported with created dates spread over two months |
+| A few very old open cases | They pull the average open case age up, so the dashboard shows red even when most cases are recent | Report the median as well as the average in the SQL and Power BI analysis |
