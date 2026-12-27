@@ -43,6 +43,10 @@ Each test checks one acceptance criterion from [USER_STORIES.md](USER_STORIES.md
 | UAT-09 | Agent | New Loyalty case, open the Case Reason list | Payment Failure is not offered | Pass |
 | UAT-10 | Agent | In-store case with no Store, save | Error under Store, case not saved | Pass |
 
+UAT-10: an in-store case with no store is blocked:
+
+![Store required](screenshots/34-uat-store-required.png)
+
 ## US-03 Keep machine names consistent
 
 | ID | Tester | Steps | Expected | Result |
@@ -51,6 +55,10 @@ Each test checks one acceptance criterion from [USER_STORIES.md](USER_STORIES.md
 | UAT-12 | Agent | Open a machine record | No Edit button | Pass |
 | UAT-13 | Supervisor | Open a machine record | Can edit | Pass |
 | UAT-14 | Admin | Try to delete SCO-07, which has 2 cases | Delete is blocked, the message lists the related cases | Pass |
+
+UAT-14: a machine with cases can't be deleted:
+
+![Machine delete blocked](screenshots/35-uat-machine-delete-blocked.png)
 
 ## US-04 Receive problems reported by email
 
