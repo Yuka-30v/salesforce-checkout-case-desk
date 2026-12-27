@@ -39,6 +39,8 @@ User stories and acceptance criteria for each requirement: [USER_STORIES.md](USE
 
 Support KPIs and how each is calculated: [KPIS.md](KPIS.md)
 
+User acceptance testing, one test per acceptance criterion: [UAT.md](UAT.md)
+
 ## 4. Data model
 
 Standard object: **Case**. Custom fields:
@@ -442,7 +444,7 @@ What the import showed:
 - [x] Email-to-Case (R6)
 - [x] Reports and dashboard (R7), plus a custom Home page to replace the default sales Home
 - [x] Sample data import with Data Loader
-- [ ] UAT
+- [x] UAT
 - [ ] Dynamics vs Salesforce comparison
 
 ## Related
