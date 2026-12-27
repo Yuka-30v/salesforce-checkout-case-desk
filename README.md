@@ -67,6 +67,7 @@ Full reasoning, screenshots and tests for each decision: [docs/DESIGN.md](docs/D
 | [UAT.md](UAT.md) | User acceptance tests for each acceptance criterion, and the defects found |
 | [KPIS.md](KPIS.md) | 5 support KPIs, how each is calculated, and the data gaps found |
 | [data/cases_export.csv](data/cases_export.csv) | 108 exported sample cases, for SQL and Power BI analysis |
+| [docs/COMPARISON.md](docs/COMPARISON.md) | How the same problem was built in Dynamics 365 and Salesforce |
 
 ## Salesforce features used
 
@@ -90,7 +91,7 @@ Custom objects and fields, global value sets, lookup filters, record types, page
 - [x] Reports and dashboard (R7), plus a custom Home page to replace the default sales Home
 - [x] Sample data import with Data Loader
 - [x] UAT
-- [ ] Dynamics vs Salesforce comparison
+- [x] Dynamics vs Salesforce comparison: [docs/COMPARISON.md](docs/COMPARISON.md)
 
 ## Related
 
